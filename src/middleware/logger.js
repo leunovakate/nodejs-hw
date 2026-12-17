@@ -1,9 +1,7 @@
+import pino from 'pino-http';
 
-
-export const notFoundHandler = (req, res) => {
-  res.status(404).json({
-    message: 'Route not found',
-  });
-};
-
-
+export const logger = pino({
+  transport: {
+    target: 'pino-pretty',
+  },
+});
