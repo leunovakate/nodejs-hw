@@ -42,12 +42,13 @@ export const createNote = async (req, res, next) => {
 };
 
 // PATCH /notes/:noteId
+
 export const updateNote = async (req, res, next) => {
   try {
     const { noteId } = req.params;
 
     const note = await Note.findByIdAndUpdate(noteId, req.body, {
-      new: true,
+      returnDocument: 'after',
       runValidators: true,
     });
 
@@ -60,6 +61,7 @@ export const updateNote = async (req, res, next) => {
     next(error);
   }
 };
+
 
 // DELETE /notes/:noteId
 export const deleteNote = async (req, res, next) => {
